@@ -1,3 +1,4 @@
+
 package tn.esprit.autoloc.Services;
 
 import lombok.AllArgsConstructor;
@@ -43,6 +44,7 @@ public class ReservationService implements IReservationService {
         return reservationRepo.findById(idReservation).orElse(null);
     }
 
+    // Scenario 2 - DTO et MapStruct
     @Override
     public List<ReservationResponseDto> consulterReservations() {
         return reservationRepo.findAll()
@@ -57,5 +59,17 @@ public class ReservationService implements IReservationService {
                 .stream()
                 .map(reservationMapper::toResponseDto)
                 .toList();
+    }
+
+    // JPQL - Question 2
+    @Override
+    public List<reservation> getReservationsByClient(Long idClient) {
+        return reservationRepo.getReservationsByClient(idClient);
+    }
+
+    // JPQL - Question 4
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return reservationRepo.countReservationsByClient();
     }
 }

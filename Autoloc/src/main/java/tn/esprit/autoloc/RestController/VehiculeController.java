@@ -72,4 +72,18 @@ public class VehiculeController {
     public ResponseEntity<vehicule> desaffecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
         return ResponseEntity.ok(vehiculeService.desaffecterEquipement(idVehicule, idEquipement));
     }
+
+    // JPQL - Question 1
+    @GetMapping("/agence/{idAgence}")
+    public List<vehicule> getVehiculesByAgence(
+            @PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+
+    // JPQL - Question 3
+    @GetMapping("/count-by-agence")
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeService.countVehiculesByAgence();
+    }
+
 }

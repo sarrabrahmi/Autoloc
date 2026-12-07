@@ -1,3 +1,4 @@
+
 package tn.esprit.autoloc.Services;
 
 import tn.esprit.autoloc.DTO.ReservationResponseDto;
@@ -17,7 +18,14 @@ public interface IReservationService {
 
     reservation recupererReservationByid(long idReservation);
 
+    // Scenario 2 - DTO et MapStruct
     List<ReservationResponseDto> consulterReservations();
 
     List<ReservationResponseDto> consulterReservationsParClient(Long idClient);
+
+    // JPQL - Question 2
+    List<reservation> getReservationsByClient(Long idClient);
+
+    // JPQL - Question 4
+    List<Object[]> countReservationsByClient();
 }

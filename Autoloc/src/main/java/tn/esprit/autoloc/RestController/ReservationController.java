@@ -1,3 +1,4 @@
+
 package tn.esprit.autoloc.RestController;
 
 import lombok.AllArgsConstructor;
@@ -29,6 +30,7 @@ public class ReservationController {
     public ResponseEntity<reservation> modifierReservation(
             @PathVariable long id,
             @RequestBody reservation re) {
+
         if (reservationService.recupererReservationByid(id) == null)
             return ResponseEntity.notFound().build();
 
@@ -40,6 +42,7 @@ public class ReservationController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> supprimerReservation(
             @PathVariable long id) {
+
         if (reservationService.recupererReservationByid(id) == null)
             return ResponseEntity.notFound().build();
 
@@ -69,10 +72,24 @@ public class ReservationController {
     @GetMapping("/{id}")
     public ResponseEntity<reservation> recupererReservationByid(
             @PathVariable long id) {
+
         reservation re = reservationService.recupererReservationByid(id);
 
         return re == null
                 ? ResponseEntity.notFound().build()
                 : ResponseEntity.ok(re);
+    }
+
+    // JPQL - Question 2
+    @GetMapping("/jpql/client/{idClient}")
+    public List<reservation> getReservationsByClient(
+            @PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
+
+    // JPQL - Question 4
+    @GetMapping("/count-by-client")
+    public List<Object[]> countReservationsByClient() {
+        return reservationService.countReservationsByClient();
     }
 }
